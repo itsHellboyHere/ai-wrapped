@@ -52,7 +52,7 @@ lib/
   format.js             formatters + site URL
   fonts.js              next/font/local setup
 styles/                 base.css, player.css, share.css
-public/og.png           link preview image
+public/og.jpg           link preview image (1200×630, 82 KB)
 ```
 
 ## Adding a new AI app's export format

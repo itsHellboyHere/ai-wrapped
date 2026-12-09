@@ -1,22 +1,26 @@
-// HowItWorks — three numbered steps (a real sequence) with export instructions per AI app.
-export default function HowItWorks() {
+// HowItWorks — three numbered steps (a real sequence). On an app page, step 1 shows that app's export steps.
+export default function HowItWorks({ app }) {
   return (
     <section className="band wrap" id="how">
-      <h2>Three steps to your AI year.</h2>
+      <h2>{app ? `Get your ${app.name} Wrapped in three steps.` : 'Three steps to your AI year.'}</h2>
       <div className="steps">
         <div className="step">
           <b>1</b>
-          <h3>Export your chats</h3>
-          <p>
-            <strong>ChatGPT:</strong> Settings, Data controls, Export data. <strong>Claude:</strong> Settings, Privacy,
-            Export data, then download the conversations link. <strong>Gemini:</strong> Google Takeout, My Activity,
-            Gemini Apps, in JSON format. <strong>Grok, DeepSeek and others:</strong> use the app&apos;s data export.
-          </p>
+          <h3>Export your {app ? `${app.name} ` : ''}chats</h3>
+          {app ? (
+            <ol className="substeps">{app.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+          ) : (
+            <p>
+              <strong>ChatGPT:</strong> Settings, Data controls, Export data. <strong>Claude:</strong> Settings, Privacy,
+              Export data, then download the conversations link. <strong>Gemini:</strong> Google Takeout, My Activity,
+              Gemini Apps, in JSON format. <strong>Grok, DeepSeek and others:</strong> use the app&apos;s data export.
+            </p>
+          )}
         </div>
         <div className="step">
           <b>2</b>
           <h3>Drop it here</h3>
-          <p>Drop the zip as it is (for Claude, <code>conversations-000.zip</code>), or just <code>conversations.json</code>. Your recap plays in seconds.</p>
+          <p>Drop the zip as it is, or just the .json file with your conversations. Your recap plays in seconds, even for exports over 100 MB.</p>
         </div>
         <div className="step">
           <b>3</b>

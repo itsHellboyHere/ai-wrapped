@@ -26,7 +26,7 @@ main{position:relative;z-index:2}
 body.playing main{visibility:hidden}
 
 /* header */
-.head{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(5vw,16px);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(10,0,30,.25);border-bottom:1px solid var(--line)}
+.head{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(5vw,16px);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(14,2,36,.62);border-bottom:1px solid var(--line)}
 .brand{font:700 16px var(--font-display),sans-serif;display:flex;align-items:center;gap:10px;text-decoration:none}
 .dot{width:18px;height:18px;border-radius:50%;background:conic-gradient(#ff2e9a,#7b2cff,#2e6bff,#ffd23f,#ff2e9a);animation:spin 6s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
@@ -68,7 +68,7 @@ body.playing main{visibility:hidden}
 @keyframes slide{to{transform:translateX(-50%)}}
 
 /* sections */
-.band{padding:clamp(56px,8vw,110px) 0}
+.band{padding-block:clamp(56px,8vw,110px)}
 .band h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:36px;max-width:16em}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
 .step{padding:28px;border-radius:26px;background:rgba(255,255,255,.07);border:1px solid var(--line);backdrop-filter:blur(10px)}
@@ -79,7 +79,7 @@ body.playing main{visibility:hidden}
 .privacy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;padding:clamp(28px,4vw,48px);border-radius:32px;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid var(--line)}
 .privacy h2{margin:0}
 .privacy ul{margin:0;padding-left:20px;color:var(--soft);display:grid;gap:8px;font-size:17px}
-.foot{padding:36px 0 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--soft);font-size:14px}
+.foot{padding-block:36px 48px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--soft);font-size:14px}
 
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#fff;color:#14002e;font-weight:800;padding:13px 22px;border-radius:999px;z-index:50;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}

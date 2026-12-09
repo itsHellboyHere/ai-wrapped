@@ -9,6 +9,8 @@ import Ribbon from './Ribbon';
 import HowItWorks from './HowItWorks';
 import Privacy from './Privacy';
 import Footer from './Footer';
+import FAQ from './FAQ';
+import AppLinks from './AppLinks';
 import Toast from './Toast';
 import StoryPlayer from './player/StoryPlayer';
 import ShareSheet from './share/ShareSheet';
@@ -17,7 +19,8 @@ import { parse } from '@/lib/parsers';
 import { compute, sample } from '@/lib/stats';
 import { setPalette } from '@/lib/theme';
 
-export default function WrappedApp() {
+// app: optional per-app content from lib/apps.js; faq: FAQ items (also used for structured data)
+export default function WrappedApp({ app, faq = [] }) {
   const [data, setData] = useState(null);
   const [status, setStatus] = useState('');
   const [busy, setBusy] = useState(false);
@@ -66,10 +69,19 @@ export default function WrappedApp() {
       <Background />
       <main>
         <Header onDemo={playSample} />
-        <Hero onFiles={handleFiles} onDemo={playSample} status={status} busy={busy} />
+        <Hero
+          lines={app?.h1}
+          lede={app?.lede}
+          onFiles={handleFiles}
+          onDemo={playSample}
+          status={status}
+          busy={busy}
+        />
         <Ribbon />
-        <HowItWorks />
+        <HowItWorks app={app} />
         <Privacy />
+        {faq.length > 0 && <FAQ items={faq} />}
+        <AppLinks current={app?.slug} />
         <Footer />
       </main>
 

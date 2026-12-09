@@ -1,30 +1,35 @@
+// Root layout — fonts, global styles and site-wide metadata (each page sets its own title/description/canonical).
 import { display, body } from '@/lib/fonts';
 import { SITE_URL } from '@/lib/format';
+import { SITE_NAME, HOME_TITLE, HOME_DESCRIPTION } from '@/lib/seo';
 import '@/styles/base.css';
 import '@/styles/player.css';
 import '@/styles/share.css';
-
-const title = "AI Wrapped 2026 — what's your AI personality?";
-const description =
-  'Drop your ChatGPT, Claude, Gemini or any AI chat export and get your year with AI as shareable story cards. Private, runs in your browser.';
+import '@/styles/seo.css';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'AI Wrapped 2026',
-  description: 'Your year with ChatGPT, Claude, Gemini and more, wrapped. Find your AI personality and share it to your story.',
-  openGraph: {
-    title,
-    description,
-    url: SITE_URL,
-    siteName: 'AI Wrapped',
-    type: 'website',
-    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'AI Wrapped 2026' }],
+  title: { default: HOME_TITLE, template: `%s | ${SITE_NAME}` },
+  description: HOME_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: 'CreatorMonk', url: 'https://creatormonk.in' }],
+  creator: 'CreatorMonk',
+  publisher: 'CreatorMonk',
+  category: 'technology',
+  formatDetection: { telephone: false, email: false, address: false },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
   },
-  twitter: { card: 'summary_large_image', title, description, images: ['/og.png'] },
+  // Search Console: set GOOGLE_SITE_VERIFICATION in Vercel if you verify with the HTML tag method
+  verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
+  appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: 'black-translucent' },
 };
 
 export const viewport = {
   themeColor: '#12002e',
+  colorScheme: 'dark',
 };
 
 export default function RootLayout({ children }) {
