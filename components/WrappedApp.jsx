@@ -36,7 +36,11 @@ export default function WrappedApp({ app, faq = [] }) {
 
   const handleFiles = useCallback(async (fileList) => {
     const files = [...fileList];
-    if (!files.length || busy) return;
+    if (busy) return;
+    if (!files.length) {
+      setStatus('No export files found there. Pick the zip, or the folder your browser unzipped it into.');
+      return;
+    }
     setBusy(true);
     try {
       const items = await loadFiles(files, setStatus);

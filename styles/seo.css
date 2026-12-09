@@ -16,3 +16,5 @@
 .notfound{min-height:100vh;display:grid;place-content:center;justify-items:start;gap:16px;position:relative;z-index:2}
 .notfound h1{font-size:clamp(36px,6vw,72px)}
 .notfound p{color:var(--soft);margin:0}
+/* Inline text button (e.g. "Pick the folder instead") */
+.linkbtn{background:none;border:0;padding:0;color:#fff;font:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:0}
