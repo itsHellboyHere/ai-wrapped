@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Wrapped 2026</title>
+<meta name="claude:search" content="AI Wrapped 2026 is a Spotify Wrapped style recap of a person's year with AI chatbots. You upload a ChatGPT or Claude data export, it is read inside the browser, and neon-gradient story slides show chat counts, busiest month, peak hour, top topics and an AI personality. It ends with a share sheet that makes a story or post image for Instagram, WhatsApp, X, LinkedIn and more.">
+<meta name="description" content="Your year with ChatGPT or Claude, wrapped. Find your AI personality and share it to your story.">
+<meta property="og:title" content="AI Wrapped 2026 — what's your AI personality?">
+<meta property="og:description" content="Drop your ChatGPT, Claude, Gemini or any AI chat export and get your year with AI as shareable story cards. Private, runs in your browser.">
+<meta property="og:image" content="og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#12002e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/player.css">
+<link rel="stylesheet" href="css/share.css">
+<script>/* Set this to your live URL after deploying, e.g. 'https://aiwrapped.in' */ window.WRAPPED_URL = '';</script>
+</head>
+<body>
+<div class="mesh"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="grain"></div>
+
+<main>
+  <header class="head">
+    <a class="brand" href="#top"><span class="dot"></span>AI Wrapped</a>
+    <nav class="links"><a href="#how">How it works</a><a href="#privacy">Privacy</a><button class="btn" data-demo style="min-height:42px;padding:8px 18px;font-size:14px">See a sample</button></nav>
+  </header>
+
+  <section class="wrap hero" id="top">
+    <div>
+      <h1><span>Your 2026</span><span>with AI,</span><span>wrapped.</span></h1>
+      <p class="lede">Drop your chat export from ChatGPT, Claude, Gemini, Grok, DeepSeek or any other AI and get your year in chats: how much you talked, when you talked, what you talked about, and the AI personality you turned out to be. Then post it to your story.</p>
+      <div class="drop" id="drop">
+        <div class="row">
+          <label class="btn" for="file">Upload my export</label>
+          <input id="file" type="file" accept=".json,.zip,application/json,application/zip" multiple hidden>
+          <button class="btn ghost" data-demo>Try with sample data</button>
+        </div>
+        <div class="hint">Drop your export zip or .json from any AI app here. For Claude, use <b>conversations-000.zip</b>. It's read on your device and never uploaded.</div>
+        <div class="prog" id="prog"><i></i></div>
+        <div class="err" id="err" role="alert"></div>
+      </div>
+    </div>
+    <div class="stack" aria-hidden="true">
+      <div class="pcard back"><span class="chip">Peak hour</span><div class="big" style="font-size:64px">1 am</div><span class="chip">Night owl</span></div>
+      <div class="pcard front">
+        <span class="chip">AI Wrapped 2026</span>
+        <div><p>You started</p><div class="big">2,481</div><p>conversations this year</p></div>
+        <span class="chip">The Midnight Builder</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="ribbon" aria-hidden="true"><div>
+    <span>The Midnight Builder</span><span>The Wordsmith</span><span>The Curious Mind</span><span>The Hustler</span><span>The Visionary</span><span>The Sunrise Explorer</span><span>The Life Optimiser</span>
+    <span>The Midnight Builder</span><span>The Wordsmith</span><span>The Curious Mind</span><span>The Hustler</span><span>The Visionary</span><span>The Sunrise Explorer</span><span>The Life Optimiser</span>
+  </div></div>
+
+  <section class="band wrap" id="how">
+    <h2>Three steps to your AI year.</h2>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Export your chats</h3><p><strong>ChatGPT:</strong> Settings, Data controls, Export data. <strong>Claude:</strong> Settings, Privacy, Export data, then download the conversations link. <strong>Gemini:</strong> Google Takeout, My Activity, Gemini Apps, in JSON format. <strong>Grok, DeepSeek and others:</strong> use the app's data export.</p></div>
+      <div class="step"><b>2</b><h3>Drop it here</h3><p>Drop the zip as it is (for Claude, <code>conversations-000.zip</code>), or just <code>conversations.json</code>. Your recap plays in seconds.</p></div>
+      <div class="step"><b>3</b><h3>Share your card</h3><p>Get a story or post image and send it straight to Instagram, WhatsApp, X, LinkedIn and more.</p></div>
+    </div>
+  </section>
+
+  <section class="band wrap" id="privacy" style="padding-top:0">
+    <div class="privacy">
+      <h2>Your chats stay on your device.</h2>
+      <ul>
+        <li>The file is read inside your browser. Nothing is sent to any server.</li>
+        <li>Only counts, times and title keywords are used. Message text is never shown or shared.</li>
+        <li>Your share card holds only the stats you see on it.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="wrap foot"><span>AI Wrapped 2026. Not affiliated with OpenAI or Anthropic.</span><span>Made by <a href="https://creatormonk.in">CreatorMonk</a></span></footer>
+</main>
+
+<div class="player" id="player" role="dialog" aria-label="Your AI Wrapped">
+  <div class="frame" id="frame">
+    <div class="bars" id="bars"></div>
+    <div class="top"><span class="chip" id="src">AI Wrapped 2026</span>
+      <div class="tools">
+        <button class="ic" id="shareTop" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M6 9l6-6 6 6M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button>
+        <button class="ic" id="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </div>
+    <button class="tap l" id="tapL" aria-label="Previous slide"></button>
+    <button class="tap r" id="tapR" aria-label="Next slide"></button>
+    <div id="stage"></div>
+    <button class="nav p" id="prev" aria-label="Previous slide">‹</button>
+    <button class="nav n" id="next" aria-label="Next slide">›</button>
+  </div>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="panel" style="position:relative">
+    <button class="ic closeSheet" id="sheetClose" aria-label="Close share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="shot" id="shot"></div>
+    <div class="side">
+      <h3 id="sheetTitle">Share your Wrapped</h3>
+      <p>Pick a size, then post it anywhere.</p>
+      <div class="seg" role="group" aria-label="Image size">
+        <button data-fmt="story" aria-pressed="true">Story 9:16</button>
+        <button data-fmt="post" aria-pressed="false">Post 1:1</button>
+      </div>
+      <div class="primary">
+        <button class="btn main" id="sheetMain">Share to your apps</button>
+        <button class="btn ghost" id="sheetSave">Save image</button>
+      </div>
+      <div class="socials">
+        <button class="soc" id="sheetIg"><svg viewBox="0 0 24 24"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".5" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig)"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="#fff"/></svg>Instagram</button>
+        <a class="soc" data-net="whatsapp" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#25d366"/><path fill="#fff" d="M9.2 7.2c-.3-.6-.6-.6-.9-.6h-.7c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.9c.2.2 2.6 4.1 6.4 5.6 3.2 1.2 3.8 1 4.5.9.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5l-2.4-1.2c-.3-.1-.6-.2-.8.2-.2.4-.9 1.2-1.1 1.4-.2.2-.4.3-.8.1-.4-.2-1.5-.6-2.9-1.8-1.1-1-1.8-2.1-2-2.5-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.3.1-.5 0-.7l-1.1-2.6z"/></svg>WhatsApp</a>
+        <a class="soc" data-net="x" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#000"/><path stroke="#fff" stroke-width="2" stroke-linecap="round" d="M7 7l10 10M17 7L7 17"/></svg>X</a>
+        <a class="soc" data-net="linkedin" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="#0a66c2"/><path fill="#fff" d="M7 10h2.4v7H7zM8.2 6.3a1.4 1.4 0 110 2.8 1.4 1.4 0 010-2.8zM11 10h2.3v1c.4-.7 1.2-1.2 2.4-1.2 2.3 0 2.7 1.5 2.7 3.4V17H16v-3.3c0-.8 0-1.9-1.2-1.9s-1.4.9-1.4 1.8V17H11z"/></svg>LinkedIn</a>
+        <a class="soc" data-net="telegram" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#229ed9"/><path fill="#fff" d="M6 11.6l10.3-4c.5-.2.9.1.8.8l-1.8 8.3c-.1.6-.5.7-1 .4l-2.7-2-1.3 1.3c-.1.1-.3.3-.6.3l.2-2.8 5-4.5c.2-.2 0-.3-.3-.1L8.4 13.3 5.7 12.5c-.6-.2-.6-.6.3-.9z"/></svg>Telegram</a>
+        <a class="soc" data-net="facebook" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1877f2"/><path fill="#fff" d="M13.2 21v-6.8h2.3l.4-2.7h-2.7V9.8c0-.8.2-1.3 1.3-1.3H16V6.1c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5v2H8.3v2.7h2.3V21z"/></svg>Facebook</a>
+      </div>
+      <button class="btn ghost" id="sheetCopy" style="width:100%;margin-top:12px">Copy caption and link</button>
+      <p class="tip">On your phone, "Share to your apps" opens the share menu with Instagram Stories, WhatsApp, Snapchat and the rest. On a computer, save the image and upload it.</p>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/data.js"></script>
+<script src="js/parsers.js"></script>
+<script src="js/reader.js"></script>
+<script src="js/slides.js"></script>
+<script src="js/card.js"></script>
+<script src="js/share.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
