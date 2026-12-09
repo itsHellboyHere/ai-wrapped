@@ -85,5 +85,5 @@ body.playing main{visibility:hidden}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 @media(max-width:860px){.steps{grid-template-columns:1fr}.privacy{grid-template-columns:1fr}.links a:not(.btn){display:none}}
-@media(max-width:700px){.hero{grid-template-columns:1fr;min-height:auto}.stack{width:min(250px,64vw);margin:10px 0 30px}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:auto}.stack{width:min(260px,60vw);margin:10px auto 30px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
