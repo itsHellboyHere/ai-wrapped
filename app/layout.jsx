@@ -6,6 +6,7 @@ import '@/styles/base.css';
 import '@/styles/player.css';
 import '@/styles/share.css';
 import '@/styles/seo.css';
+import '@/styles/mobile.css';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -28,6 +29,9 @@ export const metadata = {
 };
 
 export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
   themeColor: '#12002e',
   colorScheme: 'dark',
 };

@@ -29,7 +29,7 @@ export default function UploadBox({ onFiles, onDemo, status, busy }) {
         <button className="btn ghost" onClick={onDemo}>Try with sample data</button>
       </div>
       <div className="hint">
-        Drop your export zip or .json from any AI app here. For Claude, use <b>conversations-000.zip</b>.
+        Pick or drop your export zip from any AI app. No need to unzip it. For Claude, use <b>conversations-000.zip</b>.
         It&apos;s read on your device and never uploaded.
       </div>
       <div className={`prog${busy ? ' on' : ''}`}><i /></div>
