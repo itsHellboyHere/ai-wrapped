@@ -53,7 +53,7 @@ export default function WrappedApp({ app, faq = [] }) {
       setParsed(parse(items));
     } catch (e) {
       const msg = e && e.message ? e.message : 'Could not read this file.';
-      setStatus(/memory|allocation|range/i.test(msg) ? 'This export is too big for this browser tab. Try Chrome on a computer, or drop only the conversations file.' : msg);
+      setStatus(/out of memory|allocation failed|invalid string length|array buffer allocation|maximum call stack/i.test(msg) ? 'This export is too big for this browser tab. Try Chrome on a computer, or drop only the conversations file.' : msg);
     }
     setBusy(false);
   }, [busy]);
