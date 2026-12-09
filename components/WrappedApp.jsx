@@ -1,7 +1,7 @@
 'use client';
 
 // WrappedApp — top-level client component: landing page, story player and share sheet.
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Background from './Background';
 import Header from './Header';
 import Hero from './Hero';
@@ -21,7 +21,9 @@ import { setPalette } from '@/lib/theme';
 
 // app: optional per-app content from lib/apps.js; faq: FAQ items (also used for structured data)
 export default function WrappedApp({ app, faq = [] }) {
-  const [data, setData] = useState(null);
+  const [parsed, setParsed] = useState(null);
+  const [year, setYear] = useState(null);
+  const data = useMemo(() => (parsed ? compute(parsed, year) : null), [parsed, year]);
   const [status, setStatus] = useState('');
   const [busy, setBusy] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
@@ -47,7 +49,8 @@ export default function WrappedApp({ app, faq = [] }) {
       setStatus('Almost there…');
       await new Promise((r) => setTimeout(r, 30));
       setStatus('');
-      setData(compute(parse(items)));
+      setYear(null);
+      setParsed(parse(items));
     } catch (e) {
       const msg = e && e.message ? e.message : 'Could not read this file.';
       setStatus(/memory|allocation|range/i.test(msg) ? 'This export is too big for this browser tab. Try Chrome on a computer, or drop only the conversations file.' : msg);
@@ -55,11 +58,11 @@ export default function WrappedApp({ app, faq = [] }) {
     setBusy(false);
   }, [busy]);
 
-  const playSample = useCallback(() => setData(compute(sample())), []);
+  const playSample = useCallback(() => { setYear(null); setParsed(sample()); }, []);
 
   const close = useCallback(() => {
     setShareOpen(false);
-    setData(null);
+    setParsed(null);
     setPalette(0);
   }, []);
 
@@ -91,7 +94,9 @@ export default function WrappedApp({ app, faq = [] }) {
 
       {data && (
         <StoryPlayer
+          key={String(data.year)}
           data={data}
+          onYear={setYear}
           paused={shareOpen}
           onClose={close}
           onShare={() => setShareOpen(true)}

@@ -30,7 +30,8 @@ export default function HourSlide({ d }) {
         </svg>
         <div className="c">{h12(d.peakH)}</div>
       </div>
-      <p className="sub">{hourLine(d.peakH)} Favourite day: {d.dayN}.</p>
+      <p className="sub">{hourLine(d.peakH)}{d.nightShare >= 0.1 ? ` ${Math.round(d.nightShare * 100)}% of your prompts came after 10 pm.` : ''}</p>
     </>
   );
 }
+HourSlide.ghost = 'hours';

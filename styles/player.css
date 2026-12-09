@@ -70,3 +70,35 @@ ol.top5 span{font-size:15px;font-family:var(--font-body),sans-serif;opacity:.7;m
 .side{position:relative}
 @media(max-width:900px){.nav{display:none}}
 @media(max-width:700px){.frame{height:100%;width:100%;border-radius:0;aspect-ratio:auto}}
+
+/* Year switcher in the player's top bar */
+.yearpick{position:relative;padding:0;cursor:pointer}
+.yearpick select{appearance:none;-webkit-appearance:none;background:transparent;border:0;color:#fff;font:700 13px var(--font-display),sans-serif;padding:7px 30px 7px 13px;border-radius:999px;cursor:pointer;min-height:36px}
+.yearpick::after{content:"";position:absolute;right:12px;top:50%;width:7px;height:7px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.yearpick option{color:#14002e}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Horizontal bars: AI squad, category mix */
+.hbars{display:grid;gap:12px}
+.hbar{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-weight:800;font-size:15px}
+.hl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ht{height:14px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
+.ht b{display:block;height:100%;border-radius:999px;background:#fff;transform-origin:left;animation:growx .9s cubic-bezier(.2,.8,.2,1) both}
+.hbar:first-child .ht b{background:linear-gradient(90deg,#ffd23f,#fff);box-shadow:0 0 18px rgba(255,255,255,.6)}
+.hv{text-align:right;font:900 16px var(--font-display),sans-serif}
+@keyframes growx{from{transform:scaleX(0)}}
+
+/* Weekday bars reuse .months */
+.months.week{grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;height:22vh;max-height:200px}
+
+/* Stat tiles: how you talk */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tiles div{background:rgba(0,0,0,.24);border-radius:20px;padding:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.tiles strong{display:block;font:900 clamp(24px,3.8vh,34px)/1.05 var(--font-display),sans-serif;overflow-wrap:anywhere}
+.tiles small{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--soft)}
+
+/* Phrases and trait chips */
+.phrases,.traits{display:flex;flex-wrap:wrap;gap:8px}
+.persona .traits{justify-content:center}
+.traits .chip{background:rgba(255,255,255,.16);font-size:14px}
+.traits.small span{font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14)}

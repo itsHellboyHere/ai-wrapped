@@ -14,3 +14,4 @@ export default function ChatsSlide({ d }) {
     </>
   );
 }
+ChatsSlide.ghost = 'chats';

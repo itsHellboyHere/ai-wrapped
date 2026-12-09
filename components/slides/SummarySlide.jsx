@@ -13,8 +13,9 @@ export default function SummarySlide({ d, onAction }) {
   return (
     <>
       <div className="card">
-        <span className="chip">AI Wrapped {d.year}</span>
+        <span className="chip">AI Wrapped {d.year === 'all' ? 'all time' : d.year}</span>
         <h2 className="mid" style={{ fontSize: 'clamp(26px,4vh,36px)' }}>{d.name}</h2>
+        {d.traits.length > 0 && <div className="traits small">{d.traits.map((t) => <span key={t}>{t}</span>)}</div>}
         <div className="grid2">
           {stats.map(([k, v]) => <div key={k}><small>{k}</small><strong>{v}</strong></div>)}
         </div>
@@ -27,3 +28,4 @@ export default function SummarySlide({ d, onAction }) {
     </>
   );
 }
+SummarySlide.ghost = 'wrapped';

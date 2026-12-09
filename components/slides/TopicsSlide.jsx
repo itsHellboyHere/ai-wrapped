@@ -1,4 +1,4 @@
-// Slide 5 — top five words from conversation titles.
+// Slide — top topics and phrases, from what you actually typed.
 export default function TopicsSlide({ d }) {
   return (
     <>
@@ -8,7 +8,13 @@ export default function TopicsSlide({ d }) {
           ? d.top.map(([w], i) => <li key={w}><span>{i + 1}</span>{w}</li>)
           : <li>Everything, honestly</li>}
       </ol>
-      <p className="sub">Pulled from your conversation titles.</p>
+      {d.phrases.length > 0 && (
+        <div className="phrases">
+          {d.phrases.map(([p]) => <span key={p} className="chip">“{p}”</span>)}
+        </div>
+      )}
+      <p className="sub">From your own prompts and chat titles.</p>
     </>
   );
 }
+TopicsSlide.ghost = 'topics';

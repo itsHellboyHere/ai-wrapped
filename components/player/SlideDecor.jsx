@@ -1,7 +1,7 @@
 // SlideDecor — rotating shape and drifting outlined word behind each slide.
 import { SHAPES, SHAPE_POS, GHOST_WORDS } from '@/lib/theme';
 
-export default function SlideDecor({ index }) {
+export default function SlideDecor({ index, word }) {
   return (
     <>
       <div
@@ -10,7 +10,7 @@ export default function SlideDecor({ index }) {
         // static SVG strings defined in lib/theme.js (no user content)
         dangerouslySetInnerHTML={{ __html: SHAPES[index] }}
       />
-      <div className="ghost-word" aria-hidden="true">{GHOST_WORDS[index]}</div>
+      <div className="ghost-word" aria-hidden="true">{word || GHOST_WORDS[index]}</div>
     </>
   );
 }

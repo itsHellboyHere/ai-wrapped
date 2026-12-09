@@ -1,16 +1,17 @@
 'use client';
 
 // StoryPlayer — full-screen 9:16 story with auto-advance, tap/keys to move, hold to pause.
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import ProgressBars from './ProgressBars';
 import SlideDecor from './SlideDecor';
 import { ShareIcon, CloseIcon } from './Icons';
-import { SLIDES } from '../slides';
+import { slidesFor } from '../slides';
 import { setPalette } from '@/lib/theme';
 
 const DURATION = 7000;
 
-export default function StoryPlayer({ data, paused: externalPause, onClose, onShare }) {
+export default function StoryPlayer({ data, paused: externalPause, onClose, onShare, onYear }) {
+  const SLIDES = useMemo(() => slidesFor(data), [data]);
   const [cur, setCur] = useState(0);
   const [held, setHeld] = useState(false);
   const remaining = useRef(DURATION);
@@ -18,7 +19,7 @@ export default function StoryPlayer({ data, paused: externalPause, onClose, onSh
   const last = cur === SLIDES.length - 1;
   const paused = held || externalPause;
 
-  const go = useCallback((i) => setCur(Math.max(0, Math.min(SLIDES.length - 1, i))), []);
+  const go = useCallback((i) => setCur(Math.max(0, Math.min(SLIDES.length - 1, i))), [SLIDES.length]);
 
   // New slide: reset the timer and switch colours
   useEffect(() => {
@@ -62,13 +63,23 @@ export default function StoryPlayer({ data, paused: externalPause, onClose, onSh
     <div className="player on" role="dialog" aria-label="Your AI Wrapped">
       <div
         className={`frame${paused ? ' paused' : ''}`}
-        onPointerDown={(e) => { if (!e.target.closest('.acts,.ic,.nav')) setHeld(true); }}
+        onPointerDown={(e) => { if (!e.target.closest('.acts,.ic,.nav,.yearpick')) setHeld(true); }}
         onPointerUp={() => setHeld(false)}
         onPointerLeave={() => setHeld(false)}
       >
         <ProgressBars count={SLIDES.length} current={cur} />
         <div className="top">
-          <span className="chip">AI Wrapped {data.year}</span>
+          {data.years.length > 1 ? (
+            <label className="chip yearpick">
+              <span className="sr">Year</span>
+              <select value={String(data.year)} onChange={(e) => onYear(e.target.value)} aria-label="Choose year">
+                {data.years.map((y) => <option key={y} value={y}>{y} · {data.yearCounts[y]} chats</option>)}
+                <option value="all">All time</option>
+              </select>
+            </label>
+          ) : (
+            <span className="chip">AI Wrapped {data.year}</span>
+          )}
           <div className="tools">
             <button className="ic" aria-label="Share" onClick={onShare}><ShareIcon /></button>
             <button className="ic" aria-label="Close" onClick={onClose} ref={closeRef}><CloseIcon /></button>
@@ -83,7 +94,7 @@ export default function StoryPlayer({ data, paused: externalPause, onClose, onSh
         )}
 
         <div key={cur}>
-          <SlideDecor index={cur} />
+          <SlideDecor index={cur % 8} word={Slide.ghost} />
           <div className={`slide ${Slide.cls || ''}`}>
             <Slide d={data} onAction={onAction} />
           </div>
