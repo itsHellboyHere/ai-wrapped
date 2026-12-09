@@ -13,7 +13,7 @@ export default function HowItWorks({ app }) {
             <p>
               <strong>ChatGPT:</strong> Settings, Data controls, Export data. <strong>Claude:</strong> Settings, Privacy,
               Export data, then download the conversations link. <strong>Gemini:</strong> Google Takeout, My Activity,
-              Gemini Apps, in JSON format. <strong>Grok, DeepSeek and others:</strong> use the app&apos;s data export.
+              Gemini Apps (HTML or JSON). <strong>Grok, DeepSeek and others:</strong> use the app&apos;s data export.
             </p>
           )}
         </div>

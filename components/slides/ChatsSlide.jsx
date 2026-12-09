@@ -10,7 +10,7 @@ export default function ChatsSlide({ d }) {
       <p className="k">
         {plural(d.n, 'conversation')} and sent <span className="pill">{fmt(d.um)}</span> {plural(d.um, 'message')}.
       </p>
-      <p className="sub">That&apos;s {fmt(d.words)} words typed. Around {fmt(Math.round(d.words / 300))} pages of a book.</p>
+      <p className="sub">That&apos;s {fmt(d.words)} words typed. Around {fmt(Math.round(d.words / 300))} {plural(Math.round(d.words / 300), 'page')} of a book.</p>
     </>
   );
 }

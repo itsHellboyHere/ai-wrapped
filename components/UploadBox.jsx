@@ -21,7 +21,7 @@ export default function UploadBox({ onFiles, onDemo, status, busy }) {
         <input
           id="file"
           type="file"
-          accept=".json,.zip,application/json,application/zip"
+          accept=".json,.zip,.html,application/json,application/zip,text/html"
           multiple
           hidden
           onChange={(e) => { onFiles(e.target.files); e.target.value = ''; }}
