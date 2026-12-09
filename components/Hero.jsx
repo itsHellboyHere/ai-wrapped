@@ -4,7 +4,7 @@ import PreviewStack from './PreviewStack';
 
 const DEFAULT_LINES = ['Your 2026', 'with AI,', 'wrapped.'];
 const DEFAULT_LEDE =
-  'Drop your chat export from ChatGPT, Claude, Gemini, Grok, DeepSeek or any other AI and get your year in chats: how much you talked, when you talked, what you talked about, and the AI personality you turned out to be. Then post it to your story.';
+  'Drop your chat export from ChatGPT, Claude, Gemini, Grok, DeepSeek, Muse or any other AI and get your year in chats: how much you talked, when you talked, what you talked about, and the AI personality you turned out to be. Then post it to your story.';
 
 export default function Hero({ lines = DEFAULT_LINES, lede = DEFAULT_LEDE, onFiles, onDemo, status, busy }) {
   return (
